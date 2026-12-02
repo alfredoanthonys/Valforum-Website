@@ -1,4 +1,5 @@
 // Service picker shown on every page load, until the visitor picks "Jangan tampilkan lagi".
+// The navbar's top-left button (phones) opens it again at any time, even after that.
 
 const OPEN_DELAY = 500; // ms after load, so it never competes with the hero paint
 const CLOSE_FALLBACK = 320; // ms; in case animationend never fires
@@ -23,13 +24,16 @@ function hideForGood() {
 
 export function initWelcome({ reduceMotion }) {
   const dialog = document.querySelector('[data-welcome]');
-  if (!dialog || typeof dialog.showModal !== 'function' || isHidden()) return;
+  if (!dialog || typeof dialog.showModal !== 'function') return;
 
   const root = document.documentElement;
+  const opener = document.querySelector('[data-welcome-open]');
 
   function open() {
+    if (dialog.open) return;
     dialog.showModal();
     root.classList.add('is-locked');
+    opener?.setAttribute('aria-expanded', 'true');
   }
 
   function close(then) {
@@ -41,6 +45,7 @@ export function initWelcome({ reduceMotion }) {
       dialog.classList.remove('is-closing');
       dialog.close();
       root.classList.remove('is-locked');
+      opener?.setAttribute('aria-expanded', 'false');
       then?.();
     };
     if (reduceMotion) return finish();
@@ -75,6 +80,10 @@ export function initWelcome({ reduceMotion }) {
     });
   }
 
+  opener?.setAttribute('aria-expanded', 'false');
+  opener?.addEventListener('click', open);
+
+  if (isHidden()) return;
   const schedule = () => setTimeout(open, OPEN_DELAY);
   if (document.readyState === 'complete') schedule();
   else window.addEventListener('load', schedule, { once: true });

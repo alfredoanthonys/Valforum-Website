@@ -1,6 +1,5 @@
 import './styles/main.css';
 import { initNav } from './js/nav.js';
-import { initMenu } from './js/menu.js';
 import { initLogo } from './js/logo.js';
 import { initStack } from './js/stack.js';
 import { initReveals } from './js/reveal.js';
@@ -15,7 +14,6 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 document.documentElement.classList.add('anim-ready');
 
 initNav();
-initMenu({ reduceMotion });
 initLogo({ reduceMotion });
 initStack({ reduceMotion });
 initReveals({ reduceMotion });

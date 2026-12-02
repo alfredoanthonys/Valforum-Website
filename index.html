@@ -28,7 +28,7 @@
   <!-- Fixed navbar: transparent over the hero, solid black once the page scrolls -->
   <header class="site-nav" data-nav>
     <nav class="site-nav__inner" aria-label="Navigasi utama">
-      <button class="site-nav__menu" type="button" aria-label="Buka menu" aria-haspopup="dialog" aria-controls="site-menu" data-menu-open>
+      <button class="site-nav__menu" type="button" aria-label="Pilih layanan" aria-haspopup="dialog" aria-controls="welcome" data-welcome-open>
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h8M3 18h7"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="m19.2 18.2 2.3 2.3"/></svg>
       </button>
       <a class="site-nav__logo" href="#top" aria-label="Valforum, kembali ke atas">
@@ -56,38 +56,6 @@
       </div>
     </nav>
   </header>
-
-  <!-- Tablet / phone menu: the Valforum brands, opened from the navbar button -->
-  <dialog class="site-menu" id="site-menu" aria-label="Menu" data-menu>
-    <div class="site-menu__bar">
-      <button class="site-menu__close" type="button" aria-label="Tutup menu" data-menu-close>
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>
-      </button>
-    </div>
-    <ul class="site-menu__list">
-      <li>
-        <a class="menu-card menu-card--valforum" href="%link:topup%">
-          <img class="menu-card__logo" src="/src/assets/brands/valforum.svg" width="161" height="38" alt="Valforum">
-          <span class="menu-card__title">Top up VP - Via Website</span>
-          <span class="menu-card__desc">Tercepat Se-Indonesia</span>
-        </a>
-      </li>
-      <li>
-        <a class="menu-card menu-card--valsewa" href="%link:valsewa%">
-          <img class="menu-card__logo" src="/src/assets/brands/valsewa.svg" width="133" height="32" alt="Valsewa">
-          <span class="menu-card__title">Katalog Sewa Akun</span>
-          <span class="menu-card__desc">Rare skin, mulai dari 25k Sehari!</span>
-        </a>
-      </li>
-      <li>
-        <a class="menu-card menu-card--valjubel" href="%link:valjubel%">
-          <img class="menu-card__logo" src="/src/assets/brands/valjubel.svg" width="133" height="32" alt="Valjubel">
-          <span class="menu-card__title">Jual Beli Akun Valorant</span>
-          <span class="menu-card__desc">Terlengkap, Teraman! #1</span>
-        </a>
-      </li>
-    </ul>
-  </dialog>
 
   <!-- Desktop login popup; phones go to login.html instead (login.js) -->
   <dialog class="login" aria-labelledby="login-title" data-login>
@@ -405,7 +373,7 @@
   </a>
 
   <!-- Service picker on page load, modelled on the Valjubel one; Valforum's own service is highlighted -->
-  <dialog class="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-desc" data-welcome>
+  <dialog class="welcome" id="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-desc" data-welcome>
     <div class="welcome__box" tabindex="-1" autofocus>
       <header class="welcome__head">
         <img class="welcome__logo" src="/src/assets/brands/valforum.svg" width="3945" height="935" alt="Valforum">

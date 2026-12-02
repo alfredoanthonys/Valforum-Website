@@ -1,9 +1,12 @@
 // Service picker shown on every page load, until the visitor picks "Jangan tampilkan lagi".
-// The navbar's top-left button (phones) opens it again at any time, even after that.
+// It can be opened again at any time, even after that: from the navbar's top-left
+// button on phones, and from the Valforum logo on tablets and desktop (on phones the
+// logo stays a link back to the top).
 
 const OPEN_DELAY = 500; // ms after load, so it never competes with the hero paint
 const CLOSE_FALLBACK = 320; // ms; in case animationend never fires
 const HIDE_KEY = 'valforum:welcome-hidden';
+const WIDE = window.matchMedia('(min-width: 768px)'); // where the logo opens the picker
 
 // Storage can throw (private mode, blocked site data); the picker then just shows.
 function isHidden() {
@@ -27,12 +30,14 @@ export function initWelcome({ reduceMotion }) {
   if (!dialog || typeof dialog.showModal !== 'function') return;
 
   const root = document.documentElement;
-  const opener = document.querySelector('[data-welcome-open]');
+  const openers = [...document.querySelectorAll('[data-welcome-open]')];
+  let opener = null; // the control that opened it, for aria-expanded
 
-  function open() {
+  function open(from = null) {
     if (dialog.open) return;
     dialog.showModal();
     root.classList.add('is-locked');
+    opener = from;
     opener?.setAttribute('aria-expanded', 'true');
   }
 
@@ -80,11 +85,18 @@ export function initWelcome({ reduceMotion }) {
     });
   }
 
-  opener?.setAttribute('aria-expanded', 'false');
-  opener?.addEventListener('click', open);
+  for (const el of openers) {
+    const wideOnly = el.dataset.welcomeOpen === 'wide';
+    if (!wideOnly) el.setAttribute('aria-expanded', 'false');
+    el.addEventListener('click', (event) => {
+      if (wideOnly && !WIDE.matches) return; // phones: the logo is a plain link to the top
+      event.preventDefault();
+      open(el);
+    });
+  }
 
   if (isHidden()) return;
-  const schedule = () => setTimeout(open, OPEN_DELAY);
+  const schedule = () => setTimeout(() => open(), OPEN_DELAY);
   if (document.readyState === 'complete') schedule();
   else window.addEventListener('load', schedule, { once: true });
 }

@@ -22,6 +22,20 @@
   background: var(--bg); /* same black as the hero under it, so tab and frame read as one surface */
 }
 
+/*
+ * Extra cover for the frame's top border under the tab. The 1px overlap above
+ * isn't enough at fractional zoom (110%, 125%…): tab and border round to different
+ * device pixels and a sliver of the border shows under the logo. This strip runs
+ * 1px past the tab's bottom so the border stays hidden at any zoom.
+ */
+.hero-tab::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--bg);
+}
+
 /* Concave fillet where the tab meets the frame's top edge */
 .hero-tab::after {
   content: '';

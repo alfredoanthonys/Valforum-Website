@@ -864,6 +864,67 @@
     max-width: none;
     scroll-snap-align: start;
   }
+
+  /*
+   * Listing cards: the same five-card fan as tablets and desktop, centred on the
+   * screen instead of a swipe strip. The row keeps the strip's height, so the copy
+   * above stays put. Matched to the 375px mobile design.
+   */
+  .panel__accounts--full {
+    --cw: var(--row-w);
+    --step: calc(var(--cw) * 0.34); /* tight overlap: the outer cards just reach the screen's edges */
+    --tilt: 5deg;
+    inset: auto 0 calc(0.2 * var(--cw));
+    display: block;
+    height: var(--row-h);
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    pointer-events: none; /* the empty strip mustn't block taps on the art behind it */
+  }
+
+  .panel__accounts--full li {
+    --a: max(var(--p), -1 * var(--p)); /* distance from the middle card */
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: calc(10 - var(--a));
+    width: var(--cw);
+    margin-left: calc(var(--cw) * -0.5);
+    pointer-events: auto;
+    transform-origin: 50% 130%;
+    transform:
+      translateX(calc(var(--p) * var(--step)))
+      translateY(calc(var(--a) * var(--a) * 0.025 * var(--cw)))
+      rotate(calc(var(--p) * var(--tilt)));
+    transition: transform 0.6s var(--ease-out), translate 0.4s var(--ease-out);
+  }
+
+  .panel__accounts--full li:nth-child(1) { --p: -2; }
+  .panel__accounts--full li:nth-child(2) { --p: -1; }
+  .panel__accounts--full li:nth-child(3) { --p: 0; }
+  .panel__accounts--full li:nth-child(4) { --p: 1; }
+  .panel__accounts--full li:nth-child(5) { --p: 2; }
+
+  .panel__accounts--full li:nth-child(n + 6) {
+    display: none;
+  }
+
+  .panel__accounts--full img {
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
+  }
+
+  /* Touch screens keep :hover after a tap, so only real pointers lift a card (the li lifts, as on desktop). */
+  .panel__accounts--full li:hover img {
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    .panel__accounts--full li:hover {
+      z-index: 20;
+      translate: 0 calc(-0.08 * var(--cw));
+    }
+  }
 }
 
 /* ---------- Very short screens (landscape phones): no sticky, no snap ---------- */
